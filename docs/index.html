@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0f14">
+<meta name="theme-color" content="#fcfcfa">
 <meta name="description" content="小管家 · 本地生活财务助手：一句话记收支、预算管控、趋势洞察。数据只存在你的设备上。">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b0f14'/><circle cx='16' cy='13' r='5' fill='none' stroke='%2334d399' stroke-width='2.2'/><path d='M7 27c1.6-4.6 5-7 9-7s7.4 2.4 9 7' fill='none' stroke='%2334d399' stroke-width='2.2' stroke-linecap='round'/></svg>">
-<title>小管家 · LifeAgent v1.1</title>
+<title>小管家 · LifeAgent 2.0</title>
 <style>
 :root{--bg:#0b0f14;--panel:#111820;--panel2:#0e141b;--line:#1e2833;--line2:#2a3745;--text:#e9eff5;--muted:#8b9aa8;--dim:#5f6d7a;
 --green:#34d399;--green-d:#10b981;--amber:#fbbf24;--red:#f87171;--blue:#60a5fa;--violet:#a78bfa;--cyan:#22d3ee;
@@ -154,30 +154,68 @@ ul.recs .del:hover{color:var(--red)}
   .quick{padding:4px 14px 0}
   .msg{max-width:92%}
 }
+:root{--bg:#fafaf7;--panel:white;--panel2:#f4f6f4;--line:#e3e8e5;--line2:#d7dfdb;--text:#172e2b;--muted:#526862;--dim:#647570;--green:#087b67;--green-d:#06584d;--cyan:#31648d;--amber:#b65325;--red:#be413b;--mono:inherit}
+body{background:var(--bg)}
+.top{background:#fffffff2;height:64px;padding:0 24px;flex:none}.name{font-size:18px}.logo{background:#0c6456;border:0;border-radius:11px}.logo svg *{stroke:white}
+.badge{border:0}.dot{box-shadow:none}.main{grid-template-columns:minmax(0,1fr) clamp(390px,34vw,525px)}
+.chat{background:radial-gradient(ellipse at 45% 28%,#e2f6ed77,transparent 58%),#fcfcfa;min-width:0}
+.msgs,.composer,.quick{width:min(100%,805px);margin-inline:auto}
+#hello{margin:auto;max-width:100%;border:0;text-align:center;background:none;white-space:normal;padding:24px 0}
+#hello h1{font-size:clamp(26px,3vw,39px);letter-spacing:-1px;font-weight:650;line-height:1.4;margin:18px 0 9px}
+#hello p{font-size:15px;color:var(--muted);margin:0 auto 26px}
+.mascot{position:relative;width:82px;height:68px;border-radius:45% 53% 45% 45%;background:linear-gradient(145deg,#4cdab0,#00685d 80%);box-shadow:inset 4px 5px 8px #c7ffee80,0 12px 27px #0a766429;margin:10px auto;transform:rotate(-7deg)}
+.mascot:before{content:"";position:absolute;inset:23px 25px 29px;border-left:6px solid white;border-right:6px solid white;border-radius:4px}
+.mascot:after{content:"✦";position:absolute;font-size:29px;right:-19px;top:-24px;color:#ef9555}
+.launch{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:min(610px,100%)}
+.launch button{border:1px solid var(--line);background:white;padding:18px;text-align:left;border-radius:19px;box-shadow:0 5px 12px #153b2e04;font-size:16px;font-weight:600}
+.launch i{display:grid;place-items:center;background:#e4f7ec;color:#087967;border-radius:12px;width:36px;height:36px;font:22px Arial;margin-bottom:14px}
+.launch button:nth-child(2) i{background:#fff0df;color:#c05e2a}.launch button:nth-child(3) i{background:#eeecff;color:#6754cb}
+.launch small{display:block;font-weight:400;color:var(--dim);margin-top:5px;font-size:12px}
+.quick{flex-wrap:nowrap;overflow:auto;padding-top:12px;flex:none}.quick button,.bubble{white-space:nowrap;background:white;border:1px solid var(--line2);font-size:13px;padding:8px 14px;border-radius:22px;color:var(--green)}
+button:hover{filter:brightness(.94)}.launch button:hover{border-color:var(--green)}
+.inputwrap{border:0;min-width:0}.composer{border:1px solid var(--line2);padding:10px;border-radius:25px;background:white;box-shadow:0 6px 26px #1545330d;width:min(calc(100% - 44px),755px);align-items:center;margin:13px auto max(24px,env(safe-area-inset-bottom))}
+.composer:focus-within{border-color:#61ab95}.inputwrap:focus-within{box-shadow:none}.send{border-radius:50%}.send svg{stroke:white}.msg.me{background:#126959;border:none;color:white}.msg.bot{border-radius:18px;padding:15px 18px}
+.msg .bubble{margin:12px 7px 0 0}.card{border-radius:19px;padding:18px}.card h3{font-size:14px;letter-spacing:0;color:var(--text)}
+.tabs{padding:12px;background:white}.tabs button{padding:10px 3px;border:0;border-radius:11px;font-size:14px}.tabs button.on{background:#def4e9}.trio div{background:#f5f8f7;border:0;padding:10px 6px;overflow-wrap:anywhere}
+#report{background:linear-gradient(120deg,#10493e,#126e60);color:white;border:none}.period{display:flex;gap:6px}.period button{border-radius:13px;padding:5px 10px;color:#c0e4db}.period .active{background:white;color:#15594f}
+#totals{display:flex;gap:12px;margin:20px 0}#totals div{flex:1;min-width:0;color:#cceee3;font-size:12px}#totals b{display:block;font-size:18px;margin-top:4px;color:white;overflow-wrap:anywhere}
+#brief{font-size:13px;line-height:1.75;color:#ebfff9}
+#bars button,.entry{display:flex;align-items:center;width:100%;gap:12px;padding:10px 0;text-align:left;font-size:13px}
+#bars span{flex:1;background:#edf2ef;border-radius:6px;overflow:hidden}#bars i{display:block;height:10px;background:#23a084;border-radius:6px}
+.entry{border-top:1px solid var(--line);overflow-wrap:anywhere}.entry span{flex:1}.entry small{display:block;color:var(--dim);margin-top:4px}.entry b{color:var(--amber)}.entry.inc b{color:var(--green)}
+#categoryFilter{color:var(--green);font-size:13px}
+dialog{margin:auto;width:min(410px,94vw);border:0;border-radius:24px;padding:24px;color:var(--text)}dialog::backdrop{background:#112d2855;backdrop-filter:blur(5px)}
+#record{display:grid;gap:13px}#record label{display:grid;gap:5px;font-size:14px}#record :is(input,select,button){width:100%;min-width:0;padding:12px;border:1px solid var(--line2);border-radius:12px;background:white;color:var(--text);font-size:16px}#record button[type=submit]{background:var(--green);color:white}
+#record #erase{color:var(--red)}.note{font-size:13px;line-height:1.65;color:var(--muted)}
+@media(max-width:980px){.main{grid-template-columns:minmax(0,1fr)}.app.mobile-side .side{inset:58px 0 0}.top{padding:0 13px;height:58px;gap:7px}.name{margin-right:auto}.logo{width:28px;height:28px}.name small{display:none}.ghost{padding:7px 9px}.quick{scrollbar-width:none}.composer{width:calc(100% - 24px);padding:6px;margin-bottom:calc(12px + env(safe-area-inset-bottom))}.inputwrap{padding-left:7px}}
+@media(max-width:600px){.launch{gap:6px}.launch button{padding:13px 8px;font-size:14px}.launch small{font-size:11px}.launch i{margin-bottom:9px}#hello p{font-size:13px}.msgs{padding-inline:12px}.quick button{padding:8px 10px}.panes{padding:10px}.card{padding:14px}#totals b{font-size:16px}}
+@media(max-width:980px){.app:not(.mobile-side) .side{display:none}.app.mobile-side .chat{display:none}.app.mobile-side .side{display:flex}}
+.period{flex-wrap:wrap}
+#hello{width:min(100%,610px)}.ghost.on{color:white}
 </style>
 </head>
 <body>
 <div class="app" id="app">
   <div class="top">
     <div class="logo"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="9" r="4" stroke="#34d399" stroke-width="1.8"/><path d="M4 21c1.4-4 4.4-6 8-6s6.6 2 8 6" stroke="#34d399" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-    <div class="name">小管家<small>V1.1</small></div>
-    <div class="badge"><span class="dot"></span><span>本地存储 · PWA</span></div>
+    <div class="name">小管家<small>LifeAgent</small></div>
+    <div class="badge"><span class="dot"></span><span>账本保存在本机</span></div>
     <button class="ghost install" id="btnInstall">安装到桌面</button>
-    <button class="ghost mobbtn" id="mobbtn">概览</button>
+    <button class="ghost mobbtn" id="mobbtn">账本</button>
   </div>
   <div class="main">
     <div class="chat">
       <div class="msgs" id="msgs"><div class="msg bot" id="hello"></div></div>
       <div class="quick">
-        <button data-t="发工资 18000">发工资 18000</button>
-        <button data-t="午饭 28">午饭 28</button>
-        <button data-t="这个月结余">这个月结余</button>
-        <button data-t="设置预算 6000">设置预算 6000</button>
-        <button data-t="今天待办">今天待办</button>
+        <button onclick="editTx()">＋ 记账</button>
+        <button data-t="这周钱花在哪了">本周分析</button>
+        <button data-t="这个月结余">本月结余</button>
+        <button onclick="showTab('bd')">设预算</button>
+        <button data-t="今天待办">待办</button>
       </div>
       <div class="composer">
         <div class="inputwrap">
-          <input id="input" placeholder="记一笔，比如「发工资 18000」「午饭 28」「餐饮预算 1500」" autocomplete="off" autofocus>
+          <input id="input" placeholder="试试“午饭 28”或“这周花了多少”" autocomplete="off" aria-label="和小管家对话">
           <button class="iconbtn" id="btnMic" title="语音记账">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
           </button>
@@ -188,13 +226,17 @@ ul.recs .del:hover{color:var(--red)}
 
     <aside class="side" id="side">
       <div class="tabs">
-        <button class="on" data-tab="ov">概览</button>
+        <button class="on" data-tab="an">账本</button><button data-tab="ov">概览</button>
         <button data-tab="ch">图表</button>
         <button data-tab="bd">预算</button>
       </div>
       <div class="panes">
-        <!-- 概览 -->
-        <div class="pane on" id="pane-ov">
+        <div class="pane on" id="pane-an">
+ <section class="card" id="report"><div class="period" id="ranges"></div><div id="totals"></div><p id="brief"></p></section>
+ <section class="card"><h3>支出分布<span>点分类看明细</span></h3><div id="bars"></div></section>
+ <section class="card"><h3>账单明细<button id="categoryFilter"></button></h3><div id="entries"></div></section>
+ <button class="bubble" onclick="showTab('ch')">查看半年趋势与月度占比 ↗</button></div>
+        <div class="pane" id="pane-ov">
           <div class="card">
             <h3>本月收支 <span id="ovMonth"></span></h3>
             <div class="trio">
@@ -208,7 +250,7 @@ ul.recs .del:hover{color:var(--red)}
             <div class="ringwrap">
               <div class="ring">
                 <svg width="96" height="96" viewBox="0 0 96 96">
-                  <circle cx="48" cy="48" r="40" fill="none" stroke="#1b242e" stroke-width="9"/>
+                  <circle cx="48" cy="48" r="40" fill="none" stroke="#dce6e1" stroke-width="9"/>
                   <circle id="ringArc" cx="48" cy="48" r="40" fill="none" stroke="#34d399" stroke-width="9"
                           stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3"/>
                 </svg>
@@ -282,7 +324,14 @@ ul.recs .del:hover{color:var(--red)}
     </aside>
   </div>
 </div>
-<script>
+<dialog id="editor" aria-labelledby="txTitle"><form id="record">
+<h2 id="txTitle">记一笔</h2>
+<label>类型<select id="txKind"><option value="expense">支出</option><option value="income">收入</option></select></label>
+<label>金额（元）<input id="txAmount" type="number" inputmode="decimal" required min="0.01" max="999999999" step=".01"></label>
+<label>分类<select id="txCat" required></select></label><label>日期<input type="date" required id="txDay"></label>
+<label>备注<input id="txNote" maxlength="100" placeholder="选填"></label>
+<button type="submit">保存</button><button type="button" onclick="$('editor').close()">取消</button><button id="erase" type="button">删除这笔</button>
+</form></dialog><script>
 "use strict";
 /* ======================= 工具 ======================= */
 const $ = (id) => document.getElementById(id);
@@ -473,8 +522,8 @@ function handle(text) {
   /* 预算 */
   if (BUDGET_HINT.test(t) && parseAmount(t) !== null) {
     const amt = parseAmount(t);
-    const cat = guessFrom(CATW, t);
-    if (cat && cat !== "其他") { DB.catBudget[cat] = amt; save(); return "「" + cat + "」每月预算设为 <b>" + money(amt) + "</b> 元。"; }
+    const cat = EXP_CATS.find(c=>t.includes(c)) || guessFrom(CATW, t);
+    if (cat && cat !== "其他") { DB.catBudget[cat] = amt; save(); return "「" + cat + "」每月预算设为 " + money(amt) + " 元。"; }
     DB.budget = amt; save(); return "每月总预算设为 " + money(amt) + " 元。";
   }
 
@@ -518,7 +567,7 @@ function handle(text) {
   }
 
   /* 记账：先判收入 */
-  const amount = parseAmount(t);
+  const amount = parseAmount(t.replace(/\d{1,2}月\d{1,2}[日号]/g,""));
   if (amount !== null) {
     const isIncome = INC_HINT.test(t) && !/给|送礼|发红包给/.test(t);
     if (isIncome) {
@@ -536,7 +585,7 @@ function handle(text) {
 }
 
 /* ======================= 渲染 ======================= */
-function push(role, text) { const d = document.createElement("div"); d.className = "msg " + role; d.textContent = text; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; }
+function push(role, text) { $("hello").hidden=true; const d = document.createElement("div"); d.className = "msg " + role; d.textContent = text; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; }
 function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 
 function renderOverview() {
@@ -600,7 +649,7 @@ function renderOverview() {
     li.appendChild(el("span", "note", t.note || "—"));
     li.appendChild(el("span", "amt " + (t.kind === "income" ? "in" : "out"), (t.kind === "income" ? "+" : "-") + money(t.amount)));
     const del = el("button", "del", "×");
-    del.onclick = () => { DB.txs = DB.txs.filter((x) => x.id !== t.id); save(); render(); };
+    del.onclick = () => { if(!confirm("删除这笔记录？"))return; DB.txs = DB.txs.filter((x) => x.id !== t.id); save(); render(); };
     li.appendChild(del);
     rec.appendChild(li);
   });
@@ -617,7 +666,7 @@ function renderCharts() {
   let svg = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" style="height:150px">';
   svg += '<defs><linearGradient id="gi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399" stop-opacity=".28"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></linearGradient>';
   svg += '<linearGradient id="go" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbbf24" stop-opacity=".22"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></linearGradient></defs>';
-  for (let g = 1; g <= 3; g++) { const yy = 14 + (H - PB - 14) * g / 3; svg += '<line x1="' + P + '" y1="' + yy + '" x2="' + (W - P) + '" y2="' + yy + '" stroke="#1b242e" stroke-width="1"/>'; }
+  for (let g = 1; g <= 3; g++) { const yy = 14 + (H - PB - 14) * g / 3; svg += '<line x1="' + P + '" y1="' + yy + '" x2="' + (W - P) + '" y2="' + yy + '" stroke="#dce6e1" stroke-width="1"/>'; }
   svg += '<path d="' + area("income") + '" fill="url(#gi)"/><path d="' + area("expense") + '" fill="url(#go)"/>';
   svg += '<path d="' + line("income") + '" fill="none" stroke="#34d399" stroke-width="2" stroke-linejoin="round"/>';
   svg += '<path d="' + line("expense") + '" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linejoin="round"/>';
@@ -646,7 +695,7 @@ function renderCharts() {
       acc += frac;
     });
     dsvg += '<text x="56" y="53" text-anchor="middle" fill="#8b9aa8" font-size="9">支出</text>';
-    dsvg += '<text x="56" y="68" text-anchor="middle" fill="#e9eff5" font-size="13" font-weight="700">' + money(s.expense) + "</text>";
+    dsvg += '<text x="56" y="68" text-anchor="middle" fill="#19332f" font-size="13" font-weight="700">' + money(s.expense) + "</text>";
     dsvg += "</svg>";
     $("donutBox").innerHTML = dsvg;
     $("donutLegend").innerHTML = items.map((it, i) =>
@@ -681,7 +730,7 @@ function renderBudget() {
   }).join("");
 }
 
-function render() { renderOverview(); renderCharts(); renderBudget(); }
+function render() { report(); if(!$("hello").hidden)greeting(); renderOverview(); renderCharts(); renderBudget(); }
 
 /* ======================= 导出 / 备份 ======================= */
 function download(name, text, mime) {
@@ -725,17 +774,167 @@ $("bdCatSave").onclick = () => {
 };
 
 /* ======================= 交互 ======================= */
+let period='本月',filterCat='',editing=null
+const ranges=['今天','这周','本月','上月']
+function rangeDays(str){
+ const d=new Date(),m=d.getMonth(),y=d.getFullYear()
+ if(/^\d{4}-\d{2}$/.test(str))return [str+'-01',str+'-31']
+ if(str==='上月')return [ymd(new Date(y,m-1,1)),ymd(new Date(y,m,0))]
+ if(str==='上周')return [shiftDay(-((d.getDay()+6)%7)-7),shiftDay(-((d.getDay()+6)%7)-1)]
+ if(str==='昨天')return [shiftDay(-1),shiftDay(-1)]
+ if(str==='近7天')return [shiftDay(-6),today()]
+ if(/^\d+月$/.test(str)){
+  const n=parseInt(str)
+  return [ymd(new Date(y,n-1,1)),ymd(new Date(y,n,0))]
+ }
+ return [str==='今天'?today():str==='这周'?shiftDay(-((d.getDay()+6)%7)):monthKey()+'-01',today()]
+}
+function summary(str,cat=''){
+ const [lo,hi]=rangeDays(str)
+ const list=DB.txs.filter(t=>t.day>=lo&&t.day<=hi&&(!cat||t.category===cat)).sort((a,b)=>b.day.localeCompare(a.day))
+ let inc=0,out=0
+ const groups=new Map()
+ for(const t of list){
+  const cents=Math.round(t.amount*100)
+  if(t.kind==='income')inc+=cents
+  else{out+=cents;groups.set(t.category,(groups.get(t.category)||0)+cents)}
+ }
+ const cats=[...groups].sort((a,b)=>b[1]-a[1])
+ let brief=list.length?str+(cat?' · '+cat:'')+'共 '+list.length+' 笔，收入 '+money(inc/100)+' 元，支出 '+money(out/100)+' 元，结余 '+money((inc-out)/100)+' 元。':str+cat+'还没有记录。'
+ if(out>0&&!cat)brief+='支出最多的是'+cats[0][0]+'，占 '+Math.round(cats[0][1]*100/out)+'%。'
+ return {list,inc,out,cats,brief}
+}
+function showTab(id){
+ if(matchMedia('(max-width:980px)').matches){$('app').classList.add('mobile-side');$('mobbtn').textContent='回对话'}
+ document.querySelector('[data-tab="'+id+'"]').click()
+ document.querySelector('.panes').scrollTop=0
+}
+function report(){
+ const s=summary(period)
+ $('ranges').replaceChildren()
+ for(const r of [...new Set([...ranges,period])]){
+  const b=el('button',r===period?'active':'',r)
+  b.onclick=()=>{lastRange=r;period=r;filterCat='';report()}
+  $('ranges').append(b)
+ }
+ $('totals').innerHTML=['收入','支出','结余'].map((k,i)=>'<div>'+k+'<b>¥'+money([s.inc,s.out,s.inc-s.out][i]/100)+'</b></div>').join('')
+ $('brief').textContent=s.list.length?s.brief.split('。')[1]||'已收录 '+s.list.length+' 笔。':'从一笔真实收支开始，图表会随记录更新。'
+ $('bars').replaceChildren()
+ if(!s.out)$('bars').append(el('p','note','暂无支出，记一笔后即可查看各类占比。'))
+ for(const [name,cents] of s.cats){
+  const b=el('button'),track=el('span'),bar=el('i')
+  bar.style.width=cents*100/s.out+'%';track.append(bar)
+  b.append(el('strong','',name),track,el('small','',Math.round(cents*100/s.out)+'%'),el('b','','¥'+money(cents/100)))
+  b.onclick=()=>{filterCat=filterCat===name?'':name;report()}
+  $('bars').append(b)
+ }
+ $('categoryFilter').textContent=filterCat?filterCat+' × 清除':'全部'
+ $('entries').replaceChildren()
+ const rows=filterCat?s.list.filter(t=>t.category===filterCat):s.list
+ if(!rows.length)$('entries').append(el('p','note','这段时间还没有账单。'))
+ for(const t of rows){
+  const b=el('button','entry'+(t.kind==='income'?' inc':'')),desc=el('span','',t.note||t.category)
+  desc.append(el('small','',t.day+' · '+t.category))
+  b.append(desc,el('b','',(t.kind==='income'?'+':'−')+'¥'+money(t.amount)),el('small','','编辑'))
+  b.onclick=()=>editTx(t);$('entries').append(b)
+ }
+}
+$('categoryFilter').onclick=()=>{filterCat='';report()}
+function categories(){
+ $('txCat').replaceChildren(...($('txKind').value==='income'?INC_CATS:EXP_CATS).map(x=>new Option(x,x)))
+}
+$('txKind').onchange=categories
+function editTx(t){
+ editing=t||null
+ $('txTitle').textContent=t?'编辑账单':'记一笔'
+ $('txKind').value=t?.kind||'expense';categories()
+ $('txCat').value=t?.category||'餐饮'
+ $('txDay').value=t?.day||today();$('txAmount').value=t?.amount||''
+ $('txNote').value=t?.note||'';$('erase').hidden=!t
+ $('editor').showModal()
+}
+function changed(t){
+ period=t.day.startsWith(monthKey())&&t.day<=today()?'本月':t.day.slice(0,7)
+ filterCat='';render()
+}
+$('record').onsubmit=e=>{
+ e.preventDefault()
+ const t={kind:$('txKind').value,amount:+$('txAmount').value,category:$('txCat').value,note:$('txNote').value.trim()||$('txCat').value,day:$('txDay').value}
+ if(editing){Object.assign(editing,t);save()}else addTx(t.kind,t.amount,t.category,t.note,t.day)
+ $('editor').close();changed(t)
+ push('bot',(editing?'已更新':'已记录')+' · '+t.day+' '+t.category+' '+(t.kind==='income'?'+':'−')+money(t.amount)+' 元。')
+}
+$('erase').onclick=()=>{
+ if(editing&&confirm('确定删除这笔 '+money(editing.amount)+' 元的记录吗？')){
+  DB.txs=DB.txs.filter(t=>t!==editing);save();$('editor').close();filterCat='';render();push('bot','已删除这笔记录。')
+ }
+}
+function greeting(){
+ const h=new Date().getHours()
+ const name=h<6?'夜深了':h<12?'早上好':h<18?'下午好':'晚上好'
+ const s=summary('今天')
+ $('hello').innerHTML='<div class="mascot"></div><h1>'+name+'，今天过得怎么样？</h1><p>'+(s.list.length?'今天已记 '+s.list.length+' 笔，支出 ¥'+money(s.out/100)+'。想看看明细吗？':'记一笔开销，看看钱花在哪，或安排一件小事。')+'</p><div class="launch"><button onclick="editTx()"><i>＋</i>记一笔<small>收入与支出</small></button><button onclick="showTab(\'an\')"><i>▥</i>看账单<small>分类与趋势</small></button><button onclick="input.value=\'提醒我 \';input.focus()"><i>✓</i>写待办<small>安排日常</small></button></div>'
+}
+let lastRange=null
+function askLife(t){
+ if(/预算/.test(t)&&/剩|多少|够吗|还能/.test(t)){
+  const cat=EXP_CATS.find(c=>t.includes(c))||guessFrom(CATW,t)
+  const cap=cat?DB.catBudget[cat]:DB.budget
+  if(!cap)return '还没设'+(cat||'本月')+'预算。可以点下方“设预算”来设置。'
+  const rest=Math.round(cap*100)-summary('本月',cat).out
+  return '本月'+(cat||'总')+'预算 '+money(cap)+' 元，'+(rest>=0?'还剩 ':'已超出 ')+money(Math.abs(rest)/100)+' 元。'
+ }
+ if(lastRange&&/^(那)?(上月|上个月|这个月|本月|今天|昨天|上周|这周|本周|近7天|餐饮|交通|购物|娱乐|学习|居住|医疗|人情|工资|兼职)呢[？?]?$/.test(t)){
+  t=(EXP_CATS.some(x=>t.includes(x))||INC_CATS.some(x=>t.includes(x))?lastRange:'')+t+'收支'
+ }
+ if(/^(你好|嗨|早安|晚上好|早上好|哈喽|在吗)[呀啊！!？?]*$/.test(t))return '我在。'+(DB.tasks.some(x=>!x.done)?'还有 '+DB.tasks.filter(x=>!x.done).length+' 件待办，想先看看清单吗？':'今天想记一笔，还是看看最近的收支？')
+ if(/^(谢谢|多谢|辛苦了)/.test(t))return '不客气，下次记账直接说项目和金额就好。'
+ if(/^(记一笔|记账|加一笔)$/.test(t)){editTx();return '填好后点保存，取消不会记账。'}
+ const range=t.match(/上个月|这个月|近7天|今天|今日|昨天|本周|这周|上周|本月|上月|\d{1,2}月/)?.[0]
+ const stripped=t.replace(/\d{1,2}月\d{1,2}[日号]|\d{1,2}月|近7天/g,'')
+ if(!TASK_HINT.test(t)&&!LIST_HINT.test(t)&&!/预算/.test(t)&&(/多少|分析|统计|花在哪|花哪|花到哪|钱去哪|开销|账单|结余|最多|收支|报表|图表|花了啥/.test(t)||(!/\d/.test(stripped)&&/收入|支出|消费/.test(t)))){
+  if(/\d/.test(stripped)||/\d+月\d+[日号]/.test(t))return '这条我没有记账。查询可以说“这周支出多少”，记账可以说“午饭 28”。'
+  const r=({'上个月':'上月','这个月':'本月','本周':'这周','今日':'今天'})[range]||range||'本月'
+  if(/^\d+月$/.test(r)&&(+r.slice(0,-1)<1||parseInt(r)>12))return '请用 1 到 12 月查询。'
+  lastRange=r;period=r;filterCat=[...EXP_CATS,...INC_CATS].find(c=>t.includes(c))||guessFrom(CATW,t)||''
+  return summary(period,filterCat).brief
+ }
+ if(!TASK_HINT.test(t)&&!LIST_HINT.test(t)){
+  if(/\d/.test(t)&&/[?？]|是不是|够不够|能不能|帮我算|超过|低于|还剩|贵吗|怎么/.test(t))return '我先不写入账本。要查收支可以说“本月收支”，要记账可以点“记一笔”。'
+  if(/\d/.test(t)&&((stripped.match(/\d+(?:\.\d+)?/g)||[]).length!==1||/[-−]\s*\d|\.\d{3}|\d{10}/.test(t)))return '金额或日期有点模糊，暂未入账。请一次发一笔，例如“昨天午饭 28”。'
+  if(/月\d+[日号]/.test(t)){
+   const day=parseDay(t),dt=new Date(day+'T12:00:00')
+   if(!Number.isFinite(+dt)||ymd(dt)!==day)return '日期好像不对，请在“记一笔”中选择日期。'
+  }
+  if(!/预算/.test(t)&&parseAmount(t)===0)return '金额需要大于零，这笔还没有保存。'
+ }
+ return handle(t)
+}
+
 function say(text) {
   const t = (text !== undefined ? text : input.value).trim();
   if (!t) return;
   input.value = "";
   push("me", t);
-  push("bot", handle(t));
+  const prev=DB.txs[0]
+  push("bot", askLife(t));
+  const item=DB.txs[0]
+  if(item&&prev!==item&&(!prev||DB.txs.includes(prev))){
+    const btn=el('button','bubble','修改这笔')
+    btn.onclick=()=>DB.txs.includes(item)?editTx(item):push('bot','这笔记录已移除。')
+    msgs.lastChild.append(el('br'),btn)
+    changed(item)
+  }else if(/分析|花|统计|收入|支出|账单|结余|最多|收支|呢/.test(t)){
+    const btn=el('button','bubble','查看账本')
+    btn.onclick=()=>showTab('an')
+    msgs.lastChild.append(el('br'),btn)
+  }
+  msgs.scrollTop=msgs.scrollHeight
   render();
 }
 $("send").onclick = () => say();
-input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); say(); } });
-document.querySelectorAll(".quick button").forEach((b) => (b.onclick = () => say(b.dataset.t)));
+input.addEventListener("keydown", (e) => { if (!e.isComposing && e.key === "Enter" && !e.shiftKey) { e.preventDefault(); say(); } });
+document.querySelectorAll(".quick [data-t]").forEach((b) => (b.onclick = () => say(b.dataset.t)));
 
 /* tabs */
 document.querySelectorAll(".tabs button").forEach((b) => {
@@ -744,7 +943,7 @@ document.querySelectorAll(".tabs button").forEach((b) => {
     document.querySelectorAll(".pane").forEach((p) => p.classList.toggle("on", p.id === "pane-" + b.dataset.tab));
   };
 });
-$("mobbtn").onclick = () => $("app").classList.toggle("mobile-side");
+$("mobbtn").onclick = () => { $("mobbtn").textContent=$("app").classList.toggle("mobile-side")?"回对话":"账本"; };
 
 /* 语音 */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -755,10 +954,10 @@ else {
   mic.onclick = () => {
     if (running) { rec && rec.stop(); return; }
     rec = new SR(); rec.lang = "zh-CN"; rec.interimResults = false; rec.maxAlternatives = 1;
-    rec.onstart = () => { running = true; mic.classList.add("rec"); input.placeholder = "在听…说完自动记账"; };
-    rec.onend = () => { running = false; mic.classList.remove("rec"); input.placeholder = "记一笔，比如「发工资 18000」「午饭 28」「餐饮预算 1500」"; };
+    rec.onstart = () => { running = true; mic.classList.add("rec"); input.placeholder = "在听…确认后再发送"; };
+    rec.onend = () => { running = false; mic.classList.remove("rec"); input.placeholder = "试试“午饭 28”或“这周花了多少”"; };
     rec.onerror = (e) => { running = false; mic.classList.remove("rec"); push("bot", "语音识别失败：" + (e.error || "未知") + "（需要麦克风权限，且建议用 HTTPS 页面）"); };
-    rec.onresult = (e) => { const text = e.results[0][0].transcript.trim(); if (text) say(text); };
+    rec.onresult = (e) => { const text = e.results[0][0].transcript.trim(); if (text) {input.value=text;input.focus()} };
     try { rec.start(); } catch (err) { push("bot", "麦克风启动失败：" + err.message); }
   };
 }
@@ -796,11 +995,6 @@ btnInstall.onclick = async () => {
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
 
 /* ======================= 启动 ======================= */
-// ?reset=1 清空本机数据（换人用 / 调试用）
-if (location.search.includes("reset=1")) { try { localStorage.removeItem(KEY); localStorage.removeItem(OLDKEY); } catch (e) {} }
 load();
-$("hello").textContent = "你好，我是小管家 v1.1。\n现在能记「收入」和「支出」了：\n· 发工资 18000 → 记成收入\n· 午饭 28 → 记成支出\n还能设预算、看趋势图、语音记账（点话筒）。\n数据只存在这台设备，不上传。";
 render();
-</script>
-</body>
-</html>
+</script></body></html>
